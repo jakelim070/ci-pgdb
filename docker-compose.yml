@@ -1,0 +1,28 @@
+services:
+  pgdb:
+    container_name: ${PROJECT_NAME}_pgdb
+    restart: unless-stopped
+    env_file:
+      - path: ./src-pgdb/.env
+    build:
+      context: ./src-pgdb
+      args:
+        url_docker: ${url_docker_index}
+    ports:
+      - "$PGDB_PORT:$PGDB_PORT"
+    command:
+      - postgres
+      - "-p"
+      - ${PGDB_PORT}
+    volumes:
+      - pgdb_data:/var/lib/postgresql/data
+    networks:
+      - appnet
+
+volumes:
+  datashare:
+  pgdb_data:
+  applogs:
+
+networks:
+  appnet:
